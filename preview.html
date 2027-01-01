@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>仓鼠状态动画 · Agent Watch</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <div class="eyebrow"><span class="brand-dot"></span> AGENT WATCH <span class="preview-badge">动画效果预览</span></div>
+        <h1>仓鼠状态动画</h1>
+        <p class="intro">工作时跑跑轮，休息时打个小盹。</p>
+      </div>
+      <div class="silent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></svg> 无声音</div>
+    </header>
+
+    <section class="controls" aria-label="预览控制">
+      <button id="play-toggle" class="play-toggle" type="button" aria-pressed="false"><span id="play-symbol" aria-hidden="true">Ⅱ</span><span id="play-label">暂停动画</span></button>
+      <div class="control-group"><span class="control-label">速度</span><div class="segmented" role="group" aria-label="动画速度"><button type="button" data-speed="1" aria-pressed="true">正常</button><button type="button" data-speed="0.55" aria-pressed="false">慢一点</button></div></div>
+      <div class="control-group view-control"><span class="control-label">查看</span><div class="segmented" role="group" aria-label="预览尺寸"><button type="button" data-size="large" aria-pressed="true">大图</button><button type="button" data-size="widget" aria-pressed="false">组件尺寸</button></div></div>
+    </section>
+
+    <p class="motion-message" id="motion-message" hidden>已按系统偏好暂停动画。点“播放动画”可单独预览。</p>
+
+    <section class="gallery" aria-label="金色和灰色仓鼠动画">
+      <article class="card codex" data-agent="codex" data-state="working">
+        <div class="card-header"><span class="agent-name"><span class="agent-dot"></span>Codex</span><span class="state-label working">工作中</span></div>
+        <div class="stage"><canvas width="640" height="640" aria-label="金色仓鼠在跑轮上跑步的循环动画"></canvas><span class="asset-note" hidden></span></div>
+        <div class="card-caption"><h2>跑起来</h2><p>小脚交替，跑轮一直转。</p></div>
+      </article>
+      <article class="card deepseek" data-agent="deepseek" data-state="working">
+        <div class="card-header"><span class="agent-name"><span class="agent-dot"></span>DeepSeek</span><span class="state-label working">工作中</span></div>
+        <div class="stage"><canvas width="640" height="640" aria-label="灰色仓鼠在跑轮上跑步的循环动画"></canvas><span class="asset-note" hidden></span></div>
+        <div class="card-caption"><h2>认真开工</h2><p>同样的节奏，灰色的小伙伴。</p></div>
+      </article>
+      <article class="card codex" data-agent="codex" data-state="resting">
+        <div class="card-header"><span class="agent-name"><span class="agent-dot"></span>Codex</span><span class="state-label resting">休息中</span></div>
+        <div class="stage"><canvas width="640" height="640" aria-label="金色仓鼠在窝里呼吸，Zzz轻轻飘起的循环动画"></canvas><span class="asset-note" hidden></span></div>
+        <div class="card-caption"><h2>打个小盹</h2><p>肚子轻轻起伏，鼾声化成 Zzz。</p></div>
+      </article>
+      <article class="card deepseek" data-agent="deepseek" data-state="resting">
+        <div class="card-header"><span class="agent-name"><span class="agent-dot"></span>DeepSeek</span><span class="state-label resting">休息中</span></div>
+        <div class="stage"><canvas width="640" height="640" aria-label="灰色仓鼠在窝里呼吸，Zzz轻轻飘起的循环动画"></canvas><span class="asset-note" hidden></span></div>
+        <div class="card-caption"><h2>安静充电</h2><p>慢慢呼吸，醒来再继续。</p></div>
+      </article>
+    </section>
+    <footer class="page-footer"><div><p>这里展示动作效果，不连接真实任务状态。</p><p id="platform-note">当前 iPhone 主屏小组件仍保留静态显示。</p></div><button type="button" id="export-video" class="export-video" disabled>保存演示视频</button></footer>
+  </main>
+  <script src="assets.js"></script>
+  <script src="preview.js"></script>
+</body>
+</html>
